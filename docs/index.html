@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cane’s Hypothesis · Fast food and adult obesity in America</title>
+<meta name="description" content="A conversation on the way to Raising Cane’s sent me looking for a link between fast-food restaurants and adult obesity. Explore the 2022 maps for every US state and 3,144 counties and equivalents.">
+<meta name="theme-color" content="#faf9f4">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="county.css">
+<script src="data.js" defer></script>
+<script src="counties.js" defer></script>
+<script src="atlas.js" defer></script>
+<script src="county-view.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-defs" aria-hidden="true">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="food" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#d84a25" stroke="none"/></symbol>
+<symbol id="health" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#18857e" stroke="none"/></symbol>
+<symbol id="split" viewBox="0 0 24 24"><rect x="2.6" y="4.3" width="18.8" height="15.4" rx="2"/><path d="M12 2v20M6 8v8m3-8v8"/></symbol>
+<symbol id="ch" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="pointer" viewBox="0 0 24 24"><path d="m4 3 5.2 16.5 3.2-6.4 6.7-3.3Z" fill="none"/><path d="m13 13 6.6 6.6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.8"/><path d="m16 16 5 5"/></symbol>
+</svg>
+<a href="#explore" class="skip">Skip to state comparison</a>
+<header class="sitehead">
+  <div class="shell head-inner">
+    <a href="#story" class="brand" aria-label="Cane’s Hypothesis, back to the story"><img src="mark.svg" width="33" height="33" alt="">Fast food &amp; obesity</a>
+    <nav aria-label="Main"><a href="#story" aria-current="location">Story</a><a href="#explore">States</a><a href="#counties" id="county-start">County maps</a><a href="#methods">Methods</a></nav>
+    <a class="download" href="food-atlas-2022.csv" download><svg class="icon"><use href="#download"/></svg>Download data</a>
+    <button class="menu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  </div>
+  <div class="read-progress"></div>
+</header>
+<main>
+  <section id="story" class="shell story" aria-label="The story">
+    <div class="intro step" data-layer="food">
+      <div class="prose opening">
+        <h1><span>Cane’s</span> Hypothesis</h1>
+        <p>On our way to Raising Cane’s, a friend and I got to talking about a map they’d seen. Fast-food places looked far more spread out in California than on the East Coast, where so many were packed into so little space.</p>
+        <p>What if we counted restaurants per person instead of per square mile? Would places with more also have higher rates of adult obesity?</p>
+        <p>Anyway, that’s how I ended up with 3,144 counties in a spreadsheet.</p>
+        <a class="scroll-cue" href="#availability"><i aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></i>How I checked</a>
+      </div>
+    </div>
+    <aside class="graphic" id="map" aria-label="Interactive state map">
+      <div class="chart-inner">
+        <div class="toolbar">
+          <div class="switch" role="group" aria-label="Map layer">
+            <button data-mode="food" aria-pressed="true"><svg class="icon"><use href="#food"/></svg>Fast food</button>
+            <button data-mode="obesity" aria-pressed="false"><svg class="icon"><use href="#health"/></svg>Obesity</button>
+            <button data-mode="compare" aria-pressed="false"><svg class="icon"><use href="#split"/></svg>Compare</button>
+          </div>
+        </div>
+        <div class="map-window">
+          <svg id="states" viewBox="0 0 995 621" role="group" aria-label="2022 United States map. Use the arrow keys to move between states and Enter to view a state."></svg>
+          <div id="slider" hidden role="slider" aria-label="Fast food and obesity map divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><span><svg class="icon" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
+          <div class="floating" id="maptip" hidden></div>
+        </div>
+        <div class="legend-block">
+          <div class="legend" id="foodlegend"></div><div class="legend" id="obesitylegend" hidden></div>
+        </div>
+        <div class="map-note"><span class="map-year">2022</span><svg class="icon"><use href="#pointer"/></svg><span id="map-hint">Select a state to explore its counties</span></div>
+      </div>
+    </aside>
+    <article class="step" id="availability" data-layer="food" data-emphasis="WY HI">
+      <div class="prose">
+        <div class="kicker">Counting restaurants</div>
+        <h2>What counts as fast food?</h2>
+        <p>Cane’s was an easy call. I used the Census Bureau’s “limited-service” category, which also covers places like independent sandwich shops where you pay before you eat.</p>
+        <p>That gave me <strong>265,179 restaurants</strong> in 2022. Once I adjusted for population, Hawaii had the most per person and Wyoming had the fewest.</p>
+        <div class="story-stats" data-stats="WY HI"></div>
+        <p class="fine">Tourists eat at those restaurants, too. Only residents count toward the population.</p>
+      </div>
+    </article>
+    <article class="step" id="prevalence" data-layer="obesity" data-emphasis="WY HI">
+      <div class="prose">
+        <div class="kicker teal">Adult obesity</div>
+        <h2>Keep an eye on Hawaii.</h2>
+        <p>If the hypothesis held up, Hawaii would have a higher adult obesity rate than Wyoming.</p>
+        <p>The CDC estimated that <strong>25.9%</strong> of adults in Hawaii had obesity, compared with <strong>34.3%</strong> in Wyoming. I had it backwards.</p>
+        <div class="story-stats health" data-stats="WY HI"></div>
+        <p class="fine">The CDC bases these estimates on the height and weight adults report in a telephone survey.</p>
+      </div>
+    </article>
+    <article class="step" id="contrast" data-layer="compare" data-emphasis="CA OH">
+      <div class="prose">
+        <div class="kicker">California and Ohio</div>
+        <h2>A near tie on the first map</h2>
+        <p>California had 87.3 restaurants per 100,000 people. Ohio had 87.7. Their adult obesity estimates were <strong>10 percentage points apart</strong>.</p>
+        <div class="example-table"></div>
+        <p class="fine">Drag the divider over California or Ohio to switch between the two measures.</p>
+      </div>
+    </article>
+  </section>
+  <section class="analysis-section" id="relationship">
+    <div class="shell columns">
+      <div class="prose">
+        <div class="kicker">All 50 states</div>
+        <h2>There goes the hypothesis.</h2>
+        <p>I was looking for a line that went up. Across all 50 states, the line slopes slightly down. The correlation is weak (<strong>r = −0.14</strong>).</p>
+        <p>Try adding Washington, DC. It had more restaurants per person than any state and the lowest adult obesity estimate. That one dot shifts the correlation to <strong>r = −0.32</strong>.</p>
+        <label class="check"><input type="checkbox" id="include">Include Washington, DC</label>
+      </div>
+      <figure class="scatter">
+        <div class="plot-head"><strong>Adult obesity rate</strong><span id="coefficient" aria-live="polite"></span></div>
+        <div class="plot-holder"><svg id="plot" role="group" aria-label="Restaurant density versus adult obesity, by state"></svg><div id="plottip" class="floating" hidden></div></div>
+        <figcaption>Fast-food restaurants per 100,000 people</figcaption>
+      </figure>
+    </div>
+    <div class="shell coda">
+      <p>My friend and I could go back to that Cane’s every week for a year and it would still count as <em>one restaurant.</em></p>
+      <p class="coda-note">I can count the restaurants in a county, but I can’t tell how often the people who live there eat at them.</p>
+    </div>
+  </section>
+  <section id="explore" class="shell data-section">
+    <div class="kicker">State explorer</div>
+    <div class="section-heading"><h2>Compare two states</h2><p>Choose two states, then open either map to compare counties.</p></div>
+    <div class="compare-table">
+      <div class="select-row"><div class="row-title">United States, 2022</div>
+        <label class="select-wrap"><span class="sr">First state</span><select id="first"></select><svg class="icon"><use href="#ch"/></svg></label>
+        <label class="select-wrap"><span class="sr">Second state</span><select id="second"></select><svg class="icon"><use href="#ch"/></svg></label>
+      </div>
+      <div class="compare-values" aria-live="polite"></div>
+    </div>
+    <div class="county-jump"><button id="county-open-a">Explore first state</button><button id="county-open-b">Explore second state</button></div>
+    <details id="all"><summary>View all 50 states and DC<svg class="icon"><use href="#ch"/></svg></summary>
+      <div class="table-area">
+        <label class="filter"><svg class="icon"><use href="#search"/></svg><input id="filter" type="search" aria-label="Find a state" placeholder="Find a state"></label>
+        <table><thead><tr><th><button data-sort="name">State</button></th><th><button data-sort="count">Restaurants</button></th><th><button data-sort="food">Per 100k</button></th><th><button data-sort="obesity">Adult obesity</button></th></tr></thead><tbody></tbody></table>
+        <p id="no-rows" hidden>No matching states. Try a state name or postal abbreviation.</p>
+      </div>
+    </details>
+  </section>
+  <section id="methods" class="shell methods">
+    <h2>How I made the maps</h2>
+    <div class="method-grid">
+      <div><h3>Counting restaurants</h3><p>The <a href="https://www.census.gov/data/datasets/2022/econ/cbp/2022-cbp.html">2022 County Business Patterns</a> counts establishments with paid employees. Following the <a href="https://www.ers.usda.gov/data-products/food-environment-atlas/documentation">USDA Food Environment Atlas</a>, I used <a href="https://www.census.gov/naics/?details=722513&amp;input=7225&amp;year=2022">limited-service restaurants</a> as a proxy for fast food. Customers generally pay before eating. Coffee shops and snack bars are classified separately.</p>
+      <p>I divided each count by the <a href="https://www.census.gov/newsroom/press-kits/2022/2022-national-state-population-estimates.html">July 1, 2022 population estimate</a> and multiplied by 100,000. The denominator covers residents of all ages.</p></div>
+      <div><h3>Estimating adult obesity</h3><p>The <a href="https://stacks.cdc.gov/view/cdc/147179">CDC’s Behavioral Risk Factor Surveillance System</a> estimates the share of adults aged 18 or older with a body mass index of 30 kg/m² or higher. Self-reported height and weight can introduce bias. The state explorer shows <a href="https://www.cdc.gov/obesity/media/pdfs/2025/12/2011-2024-overall-obesity-prevalence-map-508.pdf#page=30">95% confidence intervals</a> to convey survey uncertainty.</p>
+      <p>I chose 2022 because both sources cover all 50 states and the District of Columbia for that year. Obesity is one measure of population health.</p></div>
+      <div><h3>Reading the comparison</h3><p>Each point represents one state or DC and has equal weight. Pearson’s <i>r</i> measures linear association from −1 to +1. A value near zero indicates little linear association. The dashed line shows the least-squares fit.</p>
+      <p>These data cannot tell us what individuals eat or whether restaurant availability causes obesity. Income, transportation and other local factors can affect both measures. State averages also hide variation within states.</p></div>
+    </div>
+    <div class="county-sources"><h3>Looking within a state</h3>
+      <p>Select a state on the map to compare its counties. The <a href="https://data.cdc.gov/d/fu4u-a9bh">2024 CDC PLACES release</a> provides modeled 2022 adult obesity estimates for all 3,144 counties and equivalents. The Census Bureau publishes limited-service restaurant counts for 2,684 of them. The remaining 460 appear hatched on the restaurant map because <a href="https://www.census.gov/programs-surveys/cbp/technical-documentation/methodology.html">counts below three are omitted</a>. I left those values blank in the <a href="food-atlas-counties-2022.csv" download>county CSV</a>.</p>
+    </div>
+    <p class="fine credits">Map boundaries from the <a href="https://github.com/topojson/us-atlas">US Atlas</a> collection of Census cartographic files. Alaska and Hawaii appear as insets. Legend breaks use unrounded values.</p>
+  </section>
+</main>
+<dialog id="county-view" aria-labelledby="county-title">
+  <header class="county-top">
+    <div class="shell">
+      <div class="brand"><img src="mark.svg" width="34" height="34" alt="">Cane’s Hypothesis</div>
+      <span id="county-title">County explorer</span>
+      <a class="county-download" href="food-atlas-counties-2022.csv" download aria-label="Download all counties as CSV"><svg class="icon"><use href="#download"/></svg><span>County CSV</span></a>
+      <button id="county-exit" autofocus><svg class="icon"><use href="#close"/></svg><span>Back to US map</span><span class="back-short">Back</span></button>
+    </div>
+  </header>
+  <div id="counties" class="shell county-page">
+    <div class="county-heading">
+      <div>
+        <label class="state-picker"><span class="sr">Choose a state or DC</span><span id="county-state-name" aria-hidden="true"></span><svg class="icon"><use href="#ch"/></svg><select id="county-state"></select></label>
+        <div class="county-caption" id="county-coverage"></div>
+      </div>
+      <div class="county-location" role="group" aria-label="Zoom both maps">
+        <div class="zoom-tools">
+          <button id="county-minus" aria-label="Zoom out"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <span id="county-zoom" aria-live="polite">100%</span>
+          <button id="county-plus" aria-label="Zoom in"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
+        </div>
+        <button id="county-reset"><svg class="icon" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>Fit state</button>
+      </div>
+    </div>
+    <div class="switch county-tabs" role="group" aria-label="County map view"><button data-cview="food" aria-pressed="true">Fast food</button><button data-cview="obesity" aria-pressed="false">Obesity</button><button data-cview="both" aria-pressed="false">Both maps</button></div>
+    <div class="county-pair" data-view="food">
+      <figure class="county-figure" data-metric="food">
+        <figcaption><h3><svg class="icon food-text"><use href="#food"/></svg>Fast-food density</h3><span>Restaurants per 100,000 people <strong id="county-benchmark-food"></strong></span></figcaption>
+        <div class="county-canvas"><svg class="county-map" id="county-food" viewBox="0 0 640 430" role="group" aria-label="County restaurant density"></svg></div>
+        <div class="legend county-key" id="county-food-key"></div>
+      </figure>
+      <figure class="county-figure" data-metric="obesity">
+        <figcaption><h3><svg class="icon health-text"><use href="#health"/></svg>Adult obesity</h3><span>Modeled share of adults <strong id="county-benchmark-health"></strong></span></figcaption>
+        <div class="county-canvas"><svg class="county-map" id="county-obesity" viewBox="0 0 640 430" role="group" aria-label="County adult obesity estimates"></svg></div>
+        <div class="legend county-key" id="county-obesity-key"></div>
+      </figure>
+      <div id="county-tooltip" class="floating" hidden></div>
+    </div>
+    <div class="county-guide">
+      <p id="county-help"></p><p id="no-count"><i></i>No published restaurant count</p>
+    </div>
+    <div class="county-compare">
+      <div class="county-compare-heading"><h3 id="county-compare-heading">Compare counties</h3><div class="county-actions"><button id="county-focus">Zoom to selection</button><button id="county-clear">Clear</button></div></div>
+      <div class="county-choices">
+        <div class="county-choice" data-slot="0">
+          <label class="select-wrap"><b>A</b><select id="county-a" aria-label="First county"></select><svg class="icon"><use href="#ch"/></svg></label>
+          <div class="county-values" aria-live="polite"></div>
+        </div>
+        <div class="county-choice" data-slot="1">
+          <label class="select-wrap"><b>B</b><select id="county-b" aria-label="Second county"></select><svg class="icon"><use href="#ch"/></svg></label>
+          <div class="county-values" aria-live="polite"></div>
+        </div>
+      </div>
+      <p id="county-difference" aria-live="polite" hidden></p>
+    </div>
+    <details class="county-list">
+      <summary><span id="county-list-title">All counties</span><svg class="icon"><use href="#ch"/></svg></summary>
+      <label class="filter"><svg class="icon"><use href="#search"/></svg><input type="search" id="county-search" placeholder="County name or FIPS" aria-label="Filter county list"></label>
+      <div class="county-scroll">
+        <table id="county-table">
+          <thead><tr><th><button data-csort="name">County or equivalent</button></th><th><button data-csort="pop">Population</button></th><th><button data-csort="count">Restaurants</button></th><th><button data-csort="food">Per 100k</button></th><th><button data-csort="obesity">Adult obesity</button></th></tr></thead>
+          <tbody id="county-rows"></tbody>
+        </table>
+        <p id="county-empty" hidden>No matching places. Try a different name or code.</p>
+      </div>
+    </details>
+    <div class="county-notes">
+      <h3>About the county data</h3>
+      <p>Restaurant density uses the <a href="https://www.census.gov/data/datasets/2022/econ/cbp/2022-cbp.html">2022 Census count of limited-service restaurants</a> and July 2022 residents. The Census Bureau <a href="https://www.census.gov/programs-surveys/cbp/technical-documentation/methodology.html">omits counts below three</a>. Hatching means the count is unavailable. A county may have zero, one or two restaurants. In small counties, a few businesses can produce a high rate per resident.</p>
+      <p><a href="https://data.cdc.gov/d/fu4u-a9bh">CDC PLACES</a> models 2022 adult obesity prevalence using survey and Census data. Each estimate uses the county’s own age distribution. The interval shows 95% confidence limits. County estimates can differ from the direct state survey. These maps cannot show what individuals eat or establish cause and effect.</p>
+      <p>Each map uses the same color thresholds across states. The <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.2022.html">2022 Census boundaries</a> include county equivalents such as parishes, independent cities and planning regions.</p>
+    </div>
+  </div>
+</dialog>
+
+<footer><div class="shell"><a class="brand" href="#story"><img src="mark.svg" width="32" height="32" alt="">Cane’s Hypothesis</a><a href="#story">Back to top</a></div></footer>
+<noscript>Enable JavaScript to explore the maps, or use the Download data link for the full 2022 data.</noscript>
+</body>
+</html>
